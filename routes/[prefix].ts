@@ -1,7 +1,7 @@
-import { defineEventHandler, HTTPError } from 'nitro/h3'
+import { defineHandler, HTTPError } from 'nitro/h3'
 import { getIconSet } from '../utils/icons'
 
-export default defineEventHandler(async (event) => {
+export default defineHandler(async (event) => {
     let prefix = event.context.params?.prefix
     if (!prefix)
         throw new HTTPError({

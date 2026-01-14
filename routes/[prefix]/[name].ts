@@ -1,8 +1,8 @@
 import { getIconData, iconToHTML, iconToSVG } from '@iconify/utils'
-import { defineEventHandler, HTTPError, setResponseHeader } from 'nitro/h3'
+import { defineHandler, HTTPError } from 'nitro/h3'
 import { getIconSet } from '../../utils/icons'
 
-export default defineEventHandler(async (event) => {
+export default defineHandler(async (event) => {
     const { prefix, name: rawName } = event.context.params ?? {}
     if (!prefix || !rawName)
         throw new HTTPError({
@@ -39,7 +39,7 @@ export default defineEventHandler(async (event) => {
     if (format === 'svg') {
         const svgData = iconToSVG(iconData)
         const svg = iconToHTML(svgData.body, svgData.attributes)
-        setResponseHeader(event, 'Content-Type', 'image/svg+xml')
+        event.res.headers.set('Content-Type', 'image/svg+xml')
         return svg
     }
 
