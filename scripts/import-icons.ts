@@ -11,7 +11,7 @@ async function main() {
     // Create output directory if it doesn't exist
     try {
         await fs.mkdir(outDir, { recursive: true })
-    } catch (err) {
+    } catch {
         // Ignore error if directory exists
     }
 
@@ -54,9 +54,8 @@ async function main() {
                 // If icon is not monotone, remove this code
                 await parseColors(svg, {
                     defaultColor: 'currentColor',
-                    callback: (attr, colorStr, color) => {
-                        return !color || isEmptyColor(color) ? colorStr : 'currentColor'
-                    },
+                    callback: (_attr, colorStr, color) =>
+                        !color || isEmptyColor(color) ? colorStr : 'currentColor',
                 })
 
                 // Optimise
@@ -71,6 +70,27 @@ async function main() {
             // Update icon
             iconSet.fromSVG(name, svg)
         })
+
+        // Get icon names for info
+        const iconNames = iconSet.list()
+
+        // Set icon set info
+        iconSet.info = {
+            name: prefix.charAt(0).toUpperCase() + prefix.slice(1), // Capitalize prefix as name
+            total: iconNames.length,
+            samples: iconNames.slice(0, 3), // First 3 icons as samples
+            palette: false, // Monotone icons (using currentColor)
+            author: {
+                name: 'Custom',
+            },
+            license: {
+                title: 'MIT',
+                spdx: 'MIT',
+            },
+        }
+
+        // Set lastModified timestamp
+        iconSet.lastModified = Math.floor(Date.now() / 1000)
 
         // Export
         const exported = JSON.stringify(iconSet.export(), null, '\t')
