@@ -1,4 +1,5 @@
 import { defineHandler, getQuery } from 'nitro/h3'
+
 import { getAllPrefixes, getIconSet } from '../utils/icons'
 
 /**
@@ -26,7 +27,7 @@ export default defineHandler(async (event) => {
                 if (req.endsWith('-')) return p.startsWith(req) || p === req.slice(0, -1)
 
                 return p === req
-            }),
+            })
         )
     }
 

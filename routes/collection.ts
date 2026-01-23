@@ -1,4 +1,5 @@
 import { defineHandler, getQuery, HTTPError } from 'nitro/h3'
+
 import { getIconSet } from '../utils/icons'
 
 interface CollectionResponse {

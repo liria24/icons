@@ -1,5 +1,6 @@
 import { getIconData, iconToHTML, iconToSVG } from '@iconify/utils'
 import { defineHandler, HTTPError } from 'nitro/h3'
+
 import { getIconSet } from '../../utils/icons'
 
 export default defineHandler(async (event) => {

@@ -1,5 +1,7 @@
 import type { IconifyInfo } from '@iconify/types'
+
 import { defineHandler, getQuery, HTTPError } from 'nitro/h3'
+
 import { getAllPrefixes, getIconSet } from '../utils/icons'
 
 interface SearchResponse {
@@ -54,7 +56,7 @@ export default defineHandler(async (event) => {
                     return p.startsWith(req) || p === req.slice(0, -1)
                 }
                 return p === req
-            }),
+            })
         )
     }
 

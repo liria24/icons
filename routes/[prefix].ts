@@ -1,5 +1,6 @@
 import { getIcons, getIconsCSS } from '@iconify/utils'
 import { defineHandler, getQuery, HTTPError } from 'nitro/h3'
+
 import { getIconSet } from '../utils/icons'
 
 /**

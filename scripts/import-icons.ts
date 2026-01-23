@@ -1,8 +1,8 @@
-import { promises as fs } from 'node:fs'
 import { isEmptyColor, parseColors } from '@iconify/tools/lib/colors/parse'
 import { importDirectory } from '@iconify/tools/lib/import/directory'
 import { runSVGO } from '@iconify/tools/lib/optimise/svgo'
 import { cleanupSVG } from '@iconify/tools/lib/svg/cleanup'
+import { promises as fs } from 'node:fs'
 
 const assetsDir = 'assets'
 const outDir = 'icons'

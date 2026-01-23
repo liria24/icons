@@ -1,4 +1,5 @@
 import type { IconifyJSON } from '@iconify/types'
+
 import { iconSets } from '../icons'
 
 const cache = new Map<string, IconifyJSON>()
