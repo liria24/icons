@@ -6,4 +6,6 @@ dist
 .output
 .env
 .env.local
+.dev.vars
+.wrangler
 icons
